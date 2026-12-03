@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import content from "../../content.json";
-import { Activity, Stethoscope, CarFront, Salad, Sprout, Heart, ChevronRight } from "lucide-react";
+import { Activity, Stethoscope, CarFront, Salad, Sprout, Heart, ChevronRight, Clock } from "lucide-react";
 import fs from 'fs';
 import path from 'path';
 import ClientTrackedLink from "@/components/ClientTrackedLink";
@@ -35,13 +35,17 @@ export default function Home() {
           priority
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.6)_0%,rgba(0,0,0,0.56)_55%,rgba(0,0,0,0.38)_100%)]" />
         <div className="relative z-10 text-center text-white px-4">
           <h1 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight drop-shadow-lg">
             {content.hero.mainTitle}
           </h1>
-          <p className="text-lg md:text-xl font-medium mb-8 drop-shadow-md text-gray-100 max-w-2xl mx-auto break-keep">
+          <p className="text-lg md:text-xl font-medium mb-3 drop-shadow-md text-gray-100 max-w-2xl mx-auto break-keep">
             {content.hero.subTitle}
+          </p>
+          <p className="inline-flex items-center gap-1.5 text-sm md:text-base font-semibold mb-3 md:mb-4 px-3.5 py-1 md:py-1.5 rounded-full bg-black/35 backdrop-blur-sm border border-white/25 text-white break-keep">
+            <Clock className="w-4 h-4" aria-hidden="true" />
+            {content.hero.notice}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             {content.hero.cta.map((cta, i) => (

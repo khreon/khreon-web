@@ -18,6 +18,7 @@
   "hero": {
     "mainTitle": "당신의 건강을 Re:ON",
     "subTitle": "정확한 진단으로 꼭 필요한 치료만, 아프지 않게 도와드립니다.",
+    "notice": "평일 저녁 9시까지 진료",
     "bgImage": "/images/lobby-view.jpg",
     "cta": [
       { "label": "네이버 예약", "url": "https://naver.me/Gmb5YhR5" },
