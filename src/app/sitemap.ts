@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { listPosts, CATEGORIES } from '@/lib/blog'
+import { listPosts, listPostsByCategory, CATEGORIES } from '@/lib/blog'
 import { serviceDetails } from '@/lib/serviceDetails'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -7,6 +7,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.khreon.com'
 
   const posts = await listPosts(1000).catch(() => []);
+  // 글이 없는 카테고리 페이지는 사이트맵에서 제외한다. 조회에 실패하면 포함한다.
+  const categories = (
+    await Promise.all(
+      CATEGORIES.map(async (c) => {
+        const latest = await listPostsByCategory(c.slug, 1).catch(() => null);
+        return latest?.length === 0 ? null : c;
+      }),
+    )
+  ).filter((c) => c !== null);
+
   const blogUrls: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/blog`,
@@ -14,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 0.7,
     },
-    ...CATEGORIES.map((c) => ({
+    ...categories.map((c) => ({
       url: `${baseUrl}/blog/category/${c.slug}`,
       lastModified: new Date(),
       changeFrequency: 'daily' as const,

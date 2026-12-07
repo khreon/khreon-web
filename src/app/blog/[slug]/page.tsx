@@ -3,12 +3,17 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getPost, getCategoryName, listPostsByCategory } from '@/lib/blog';
 import { renderMarkdown } from '@/lib/markdown';
+import { ogImage } from '@/lib/og';
 import BlogCTACard from '@/components/BlogCTACard';
 import BlogClinicLink from '@/components/BlogClinicLink';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import content from '../../../../content.json';
 
 export const revalidate = 60;
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.khreon.com';
+// content.about.doctor.name은 "이름 직함" 형식이다.
+const [reviewerName, reviewerTitle] = content.about.doctor.name.split(' ');
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,7 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      images: post.images.length > 0 ? post.images : undefined,
+      siteName: content.hospitalName,
+      locale: 'ko_KR',
+      images: post.images.length > 0 ? post.images : [ogImage],
       type: 'article',
       publishedTime: post.publishedAt,
     },
@@ -56,6 +63,17 @@ export default async function BlogDetail({ params }: Props) {
       '@type': 'Organization',
       name: content.hospitalName,
     },
+    // reviewedBy는 Article이 아니라 WebPage의 속성이다.
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      reviewedBy: {
+        '@type': 'Person',
+        name: reviewerName,
+        jobTitle: reviewerTitle,
+        url: `${siteUrl}/about#doctor`,
+        worksFor: { '@type': 'MedicalClinic', name: content.hospitalName },
+      },
+    },
   };
 
   return (
@@ -66,7 +84,7 @@ export default async function BlogDetail({ params }: Props) {
       />
 
       <div className="py-12 md:py-16">
-        <div className="flex items-center gap-3 mb-3">
+        <div className="flex flex-wrap items-center gap-3 mb-3">
           {post.category && (
             <Link
               href={`/blog/category/${post.category}`}
@@ -78,6 +96,9 @@ export default async function BlogDetail({ params }: Props) {
           <p className="text-sm text-gray-400">
             {new Date(post.publishedAt).toLocaleDateString('ko-KR')}
           </p>
+          <Link href="/about#doctor" className="text-sm text-gray-500 hover:text-primary transition-colors">
+            감수 {content.about.doctor.name}
+          </Link>
         </div>
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 tracking-tight break-keep">
           {post.title}

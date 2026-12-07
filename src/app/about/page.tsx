@@ -22,7 +22,7 @@ export default function About() {
         </p>
       </div>
 
-      <section className="py-20 px-4">
+      <section id="doctor" className="scroll-mt-20 py-20 px-4">
         <div className="max-w-screen-xl mx-auto flex flex-col md:flex-row gap-12 lg:gap-20 items-center">
           <div className="w-full md:w-5/12">
             <div className="relative aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl">

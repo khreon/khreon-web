@@ -37,6 +37,9 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.6)_0%,rgba(0,0,0,0.56)_55%,rgba(0,0,0,0.38)_100%)]" />
         <div className="relative z-10 text-center text-white px-4">
+          <p className="text-sm md:text-base font-semibold mb-3 text-white/90 drop-shadow-md break-keep">
+            {content.hero.eyebrow}
+          </p>
           <h1 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight drop-shadow-lg">
             {content.hero.mainTitle}
           </h1>

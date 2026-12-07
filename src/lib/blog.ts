@@ -154,6 +154,10 @@ export async function listPosts(limit = 20, offset = 0): Promise<BlogPost[]> {
   return posts.filter((p): p is BlogPost => p !== null);
 }
 
+export async function countPosts(): Promise<number> {
+  return redis.zcard(POSTS_INDEX_KEY);
+}
+
 export async function listPostsByCategory(category: string, limit = 20, offset = 0): Promise<BlogPost[]> {
   const slugs = await redis.zrange<string[]>(categoryIndexKey(category), offset, offset + limit - 1, { rev: true });
   if (!slugs || slugs.length === 0) return [];

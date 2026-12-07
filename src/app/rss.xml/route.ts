@@ -18,7 +18,7 @@ export async function GET() {
   <channel>
     <title>경희리온한의원</title>
     <link>${baseUrl}</link>
-    <description>당신의 건강을 Re:ON, 동탄 경희리온한의원입니다. 통증 크리닉, 교통사고 후유증, 다이어트, 소아 성장 등 환자 맞춤형 진료를 제공합니다.</description>
+    <description>당신의 건강을 Re:ON, 동탄 경희리온한의원입니다. 통증 클리닉, 교통사고 후유증, 다이어트, 소아 성장 등 환자 맞춤형 진료를 제공합니다.</description>
     <language>ko-KR</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     

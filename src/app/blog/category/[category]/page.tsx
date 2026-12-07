@@ -31,7 +31,7 @@ export default async function BlogCategoryList({ params }: Props) {
   if (!isKnownCategory(category)) notFound();
 
   const name = getCategoryName(category);
-  const posts = await listPostsByCategory(category, 50);
+  const posts = await listPostsByCategory(category, 1000);
 
   return (
     <div className="animate-in fade-in duration-500 pb-20">
